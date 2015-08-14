@@ -117,7 +117,7 @@ For this reasons the X201 code already in the coreboot repo needs minor changes 
 
 To program the flash chip there are 2+ ways.
 
-=== External flasher ===
+== External flasher ==
 For the first one proceeds as follows:
 * Turn off your laptop, remove battery and AC adapter.
 * Remove the keyboard.
@@ -144,7 +144,7 @@ The cable shipped with buspirate was too long, and needed to be trimmed.
 
 See also [http://flashrom.org/ISP In-System Programming]
 
-=== Unlock bootblock ===
+== Unlock bootblock ==
 This method has never been successfully used but it's known that the
 locking mechanism is in bootblock itself and that original firmware has
 a way to update it.
@@ -157,6 +157,11 @@ copy of bootblock without protection. For this you need to compress the
 modified block to fit into original space. The compression used is Lempel-Ziv-
 Huffman variant. I've written a compressor for it but unfortunately it's not
 performant enough.
+
+== Other possible ways ==
+* Intel Flash Utility.
+* plash and winplash.
+* wincrisis.
 
 == Flash Layout ==
 The flash chip in X201 is divided roughly in 4 regions:
