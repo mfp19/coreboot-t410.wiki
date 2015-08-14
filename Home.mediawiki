@@ -73,6 +73,13 @@ For this reasons the X201 code already in the coreboot repo needs minor changes 
 
 = Status =
 
+== Proprietary components ==
+* CPU Microcode: DO NOT TOUCH.
+* EC (Embedded Controller):  DO NOT TOUCH.
+* ME (Management Engine): DO NOT TOUCH.
+* GbE (Gigabit Ethernet): DO NOT TOUCH.
+* (optional) VGA option rom: you need it if you want graphics in SeaBIOS, but most payloads should work without it (text mode or corebootfb mode)
+
 == Done ==
 * copy coreboot/src/mainboard/lenovo/x201 to coreboot/src/mainboard/lenovo/t410
 
@@ -105,18 +112,22 @@ For this reasons the X201 code already in the coreboot repo needs minor changes 
 == Issues ==
 * Nothing works yet :)
 
-= Flashing (X201) =
-(from: http://www.coreboot.org/Board:lenovo/x201 )
-
-== Proprietary components ==
-* CPU Microcode: DO NOT CARE.
-* EC (Embedded Controller):  DO NOT TOUCH.
-* ME (Management Engine): DO NOT TOUCH.
-* GbE (Gigabit Ethernet): DO NOT TOUCH.
-* (optional) VGA option rom: you need it if you want graphics in SeaBIOS, but most payloads should work without it (text mode or corebootfb mode)
+= Flashing =
+(based on: http://www.coreboot.org/Board:lenovo/x201 )
 
 == Layout ==
-We need to make rom.layout to allow flashrom to write the right regions of the flash. There is a T410 whitelisted version of flashrom, in https://github.com/mfp19/flashrom .
+We need to make the file rom.layout to allow flashrom to write the right parts of the flash chip, only.
+
+make.layout example (X201):
+ 000000000:00000fff fd
+ 000001000:00002fff gbe
+ 000003000:004fffff me
+ 000500000:007fffff bios
+
+Once we get the rom.layout file we can use flashrom layouts with the proper flashrom option:
+        -l, --layout <file>
+
+== Flash Regions ==
 
 Flash in X201 is divided roughly in 4 parts:
 
@@ -213,15 +224,9 @@ it will also print the chip:
 visually verify your chip's part number and find an [http://www.macronix.com/QuickPlace/hq/PageLibrary4825740B00298A3B.nsf/h_Index/3F21BAC2E121E17848257639003A3146/$File/MX25L6445E,%203V,%2064Mb,%20v1.8.pdf appropriate datasheet ]
 
 =>verify that its voltage matches with the programmer voltage...
-* Use flashrom layouts:
-        -l, --layout <file>
 
-X201 Layout
- 000000000:00000fff fd
- 000001000:00002fff gbe
- 000003000:004fffff me
- 000500000:007fffff bios
+== Flashing ==
+For your courtesy there is a T410 whitelisted version of flashrom in https://github.com/mfp19/flashrom . Otherwhise you have to enable the "I want to brick" flag.
 
-== Flashing == 
 To flash only the bios partition (coreboot) do:
- flashrom -l <layout> -i bios -w coreboot.rom
+ flashrom -l rom.layout -i bios -w coreboot.rom
