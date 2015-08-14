@@ -40,7 +40,7 @@ Issues:
 == Code ==
 {{MergedIntoMaster|review_url=http://review.coreboot.org/#/c/4514/}}
 
-== Flashing ==
+= Flashing =
 Flash in X201 is divided roughly in 4 parts:
 
 * Descriptor (12K)
