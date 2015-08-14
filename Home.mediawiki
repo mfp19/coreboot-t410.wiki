@@ -69,7 +69,7 @@ For this reasons the X201 code already in the coreboot repo needs minor changes 
  > 02:00.0 Network controller [0280]: Intel Corporation Centrino Ultimate-N 6300 [8086:4238] (rev 35)
 
 == Proprietary components ==
-Flashing coreboot in your flash chip won't set your laptop free, because some of the components are binary blobs from Intel&Co:
+Flashing coreboot in your bios chip won't set your laptop free, because some of the components are binary blobs from Intel&Co and there's a tall, long lasting, wall of indifference, on this issue:
 * CPU Microcode: DO NOT TOUCH.
 * EC (Embedded Controller):  DO NOT TOUCH.
 * ME (Management Engine): DO NOT TOUCH.
