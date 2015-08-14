@@ -1,3 +1,5 @@
+(based on: http://www.coreboot.org/Board:lenovo/x201 )
+
 = Status =
 
 == Issues ==
@@ -122,8 +124,6 @@ Flashing coreboot in your bios chip won't set your laptop free, because some of 
 By modifying one of those you could loose the laptop. Beware the dog... 
 
 = SPI chip & Programming methods =
-(based on: http://www.coreboot.org/Board:lenovo/x201 )
-
 It looks like inside the machine there's a special version of the LPC protocol, called FWH (Firmware Hub) and made by Intel starting from their ICH8 to support "movement of firmware from LPC to SPI" ( ref: http://download.intel.com/design/chipsets/datashts/320572.pdf ), that leads to this:
 
  === Master Section ===
