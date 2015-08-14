@@ -1,7 +1,9 @@
 = Lenovo ThinkPad T410 =
-Thanks for your interest in Lenovo ThinkPad T410 port. T410 is exactly the same platform of the X201 (Core iX Westmere + Intel QM57). The X201 is the 'air version' of the T410; they used low power CPUs ( Core iX *LM instead of Core iX *M) and removed the Ricoh SD reader, to make it lighter and thinner.
+Thanks for your interest in Lenovo ThinkPad T410 port. T410 is exactly the same platform of the X201 (Core iX Westmere + Intel QM57). The X201 is the 'air version' of the T410; they used low power CPUs ( Core iX *LM instead of Core iX *M) and removed the Ricoh SD reader, to make it lighter, thinner, smaller, cooler ... maybe better.
 
 For this reasons the X201 code already in the coreboot repo needs minor changes only.
+
+== X201 and T410 ==
 
 === T410 lspci -nn ===
 
