@@ -5,14 +5,14 @@ Thanks for your interest in Lenovo ThinkPad T410 port. T410 is exactly the same 
 
 = Status =
 
-To do:
+== To do ==
 * compare devicetree.cb to lspci
 * tweak romstage.c for gpios
 * acpi
 * something else?
 * make rom.layout
 
-To test:
+== To test ==
 * RAM module combinations of 4G+4G, 4G, 2G+2G,4G+2G, 2G
 * suspend to RAM (S3)
 * USB
