@@ -1,4 +1,4 @@
-= WiP: nothing works =
+= TODO =
 
 1) start from ThinkPad X201 board: it is exactly the same platform (Core iX Westmere + Intel QM57). The T410 have a different pci tree and a Ricoh SD reader. See logs.
 
@@ -14,10 +14,8 @@
 
 7) flash the bios region (ie: don't touch fd, gbe, me ... platform?)
 
-(The following is copied from http://www.coreboot.org/Board:lenovo/x201 )
-
 = Status =
-Thanks for your interest in Lenovo X201 port.
+Thanks for your interest in Lenovo ThinkPad T410 port. The following is Copied from http://www.coreboot.org/Board:lenovo/x201 and I will adapt to T410 in time.
 
 Issues:
 * Sometimes Gnome starts to think that battery is 10 time larger than real. Information from sysfs remains correct. Doesn't appear in newer gnome
