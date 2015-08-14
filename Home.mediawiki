@@ -71,12 +71,6 @@ For this reasons the X201 code already in the coreboot repo needs minor changes 
  ---
  > 02:00.0 Network controller [0280]: Intel Corporation Centrino Ultimate-N 6300 [8086:4238] (rev 35)
 
-== Proprietary components ==
-* CPU Microcode
-* ME (Management Engine): DO NOT TOUCH.
-* EC (Embedded Controller):  DO NOT TOUCH.
-* VGA option rom (optional): you need it if you want graphics in SeaBIOS, but most payloads should work without it (text mode or corebootfb mode)
-
 = Status =
 
 == Done ==
@@ -114,6 +108,12 @@ For this reasons the X201 code already in the coreboot repo needs minor changes 
 
 = Flashing (X201) =
 (from: http://www.coreboot.org/Board:lenovo/x201 )
+
+== Proprietary components ==
+* CPU Microcode: DO NOT CARE.
+* ME (Management Engine): DO NOT TOUCH.
+* EC (Embedded Controller):  DO NOT TOUCH.
+* (optional) VGA option rom: you need it if you want graphics in SeaBIOS, but most payloads should work without it (text mode or corebootfb mode)
 
 Flash in X201 is divided roughly in 4 parts:
 
