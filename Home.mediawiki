@@ -18,12 +18,16 @@
 == To test ==
 * RAM module combinations of 4G+4G, 4G, 2G+2G,4G+2G, 2G
 * suspend to RAM (S3)
-* Video (both internal and VGA)
+* Video
 * Sound
 * mini-PCIe slots (both wlan and wwan)
 * Expresscard slot (including hotplug)
 * USB
 * LAN
+* eSata
+* VGA
+* rs232
+* Firewire
 * SD card slot
 * Thermal management
 * Webcam
