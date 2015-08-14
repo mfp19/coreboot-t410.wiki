@@ -191,28 +191,21 @@ Rewriteable region can be rewritten easily with flashrom.
 
 We need to make the file rom.layout to allow flashrom to preserve descriptor and ME firmware while overwriting rewriteable region and bootblock.
 
-= Identify the regions =
 For your courtesy there is a T410 whitelisted version of flashrom in https://github.com/mfp19/flashrom . Otherwhise you will have to add
  -pinternal:laptop=force_I_want_a_brick 
 to flashrom command lines. Be scared to add it.
 
+== Identify the regions ==
 Flashrom might identify the chip for you, example:
 
  Found Macronix flash chip "MX25L6405" (8192 kB, SPI) at physical address 0xff800000.
 '''But as in this case, flashrom might misidentify the chip''', this output is from this MX25L6445E.
 
-If flashrom fail, you must identify your chip's part number and find an [http://www.macronix.com/QuickPlace/hq/PageLibrary4825740B00298A3B.nsf/h_Index/3F21BAC2E121E17848257639003A3146/$File/MX25L6445E,%203V,%2064Mb,%20v1.8.pdf appropriate datasheet ]
+If flashrom fail, you must visually identify your chip's part number and find an [http://www.macronix.com/QuickPlace/hq/PageLibrary4825740B00298A3B.nsf/h_Index/3F21BAC2E121E17848257639003A3146/$File/MX25L6445E,%203V,%2064Mb,%20v1.8.pdf appropriate datasheet ] then add the chip name to the command line, example:
+ -c "MX25L6436E/MX25L6445E/MX25L6465E/MX25L6473E"
 
-then add the chip name to the command line:
- -VVV -c "MX25L6436E/MX25L6445E/MX25L6465E/MX25L6473E"
-
-Read the flash. Twice. Compare the files to be sure that there's no corruption in the backup.
-
+Read the flash.
  flashrom -VVV -p <yourprogrammer> -c <yourchip> -r flash.bin
- flashrom -VVV -p <yourprogrammer> -c <yourchip> -r flash2.bin
- diff flash.bin flash2.bin
-
-Then save a copy of it on external media.
 
 It will print the ME regions:
  FREG2: WARNING: Management Engine region (0x00003000-0x004fffff) is locked.
@@ -235,14 +228,16 @@ Full example using the laptop itself (ie: no external programmer) to read the fl
  ...
 
 = Flashing =
-
+* Read the flash the second time and compare the two files to be sure that there's no corruption in the backup.
+ flashrom -VVV -p <yourprogrammer> -c <yourchip> -r flash2.bin
+ diff flash.bin flash2.bin
+* Save a copy of it on external media.
+ cp flash.bin /mnt/usb/
 * Recover descriptor and me firmware:
   dd if=flash.bin of=coreboot/3rdparty/mainboard/lenovo/x201/descriptor.bin \
     count=12288 bs=1M iflag=count_bytes
   dd if=flash.bin of=coreboot/3rdparty/mainboard/lenovo/x201/me.bin \
     skip=12288 count=5230592 bs=1M iflag=count_bytes,skip_bytes
-* Compile coreboot. Remember to enable HAVE_IFD and HAVE_ME_BIN
+* Compile coreboot. Remember to enable HAVE_IFD and HAVE_ME_BIN.
 * Flash the resulting build/coreboot.rom
-
-To flash only the bios partition (coreboot) do:
  flashrom -l rom.layout -i bios -w coreboot.rom
