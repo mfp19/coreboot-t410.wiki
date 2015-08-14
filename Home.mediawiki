@@ -1,33 +1,15 @@
-= TODO =
-
-1) start from ThinkPad X201 board: it is exactly the same platform (Core iX Westmere + Intel QM57). The T410 have a different pci tree and a Ricoh SD reader. See logs.
-
-2) devicetree.cb compare to lspci
-
-3) tweak romstage.c for gpios
-
-4) acpi?
-
-5) ???
-
-6) make rom.layout
-
-7) flash the bios region (ie: don't touch fd, gbe, me ... platform?)
-
 = Status =
-Thanks for your interest in Lenovo ThinkPad T410 port. The following is Copied from http://www.coreboot.org/Board:lenovo/x201 and I will adapt to T410 in time.
+Thanks for your interest in Lenovo ThinkPad T410 port. T410 is exactly the same platform (Core iX Westmere + Intel QM57) of the X201. The T410 have a different pci tree and a Ricoh SD reader. See attached logs.
+The following is Copied from http://www.coreboot.org/Board:lenovo/x201 and I will adapt to T410 in time.
 
-Issues:
-* Sometimes Gnome starts to think that battery is 10 time larger than real. Information from sysfs remains correct. Doesn't appear in newer gnome
-* Yellow USB port is not powered when computer is shut down or in S3.
-* Most times after suspend an EC IRQ hangs in the queue and all functions keys stopped working until cold boot.
-* '''Commit 456f495d broke USB and PCI-E''' (unable to boot from live ISO on USB), a hard reset to commit a3e41c08 fixed the boot issue, however the '''following issues occured/persisted''':
-** writing data to btrfs filesystems over USB results in "bad metadata" errors in "btrfs check", (silent) data corruption on other filesystems like ext4 are expected until proven otherwise
-** USB isn't properly recognized at boot using GRUB2 as payload (opening LUKS partitions with keyfiles on USB devices doesn't work anymore)
-** The X201 immedeatly powers off after resuming from suspend resulting a completely lost session
-** See http://review.coreboot.org/#/c/10352/ for more details
+To do:
+* compare devicetree.cb to lspci
+* tweak romstage.c for gpios
+* acpi
+* something else?
+* make rom.layout
 
-Tested:
+To test:
 * RAM module combinations of 4G+4G, 4G, 2G+2G,4G+2G, 2G
 * suspend to RAM (S3) '''(see issue mentioned above)'''
 * USB '''(see issues mentioned above)'''
@@ -44,9 +26,10 @@ Tested:
 * Webcam
 * Bluetooth
 * Digitizer on X201t variant.
-
-Not tested:
 * Modem
+
+Issues:
+* Nothing works yet :)
 
 == proprietary components status ==
 * CPU Microcode
