@@ -33,7 +33,7 @@
 * Modem
 
 = Lenovo ThinkPad T410 =
-Thanks for your interest in Lenovo ThinkPad T410 port. T410 is exactly the same platform of the X201 (Core iX Westmere + Intel QM57). The X201 is the 'air version' of the T410; they used low power CPUs ( Core iX *LM instead of Core iX *M) and removed the Ricoh SD reader, to make it lighter, thinner, smaller, cooler ... maybe better.
+The Lenovo ThinkPad T410 is exactly the same platform of the X201 (Core iX Westmere + Intel QM57). The X201 is the 'air version of the T410'; Lenovo used low power CPUs ( Core iX *LM instead of Core iX *M) and removed the Ricoh SD reader, to make it lighter, thinner, smaller, cooler ... more fancy.
 
 For this reasons the X201 code already in the coreboot repo needs minor changes only.
 
@@ -102,20 +102,23 @@ For this reasons the X201 code already in the coreboot repo needs minor changes 
  < 0d:00.3 FireWire (IEEE 1394) [0c00]: Ricoh Co Ltd R5C832 PCIe IEEE 1394 Controller [1180:e832] (rev 01)
  > 02:00.0 Network controller [0280]: Intel Corporation Centrino Ultimate-N 6300 [8086:4238] (rev 35)
 
+Other differences can be seen on the USB bus.
+
 == Proprietary BIOS components ==
-Flashing coreboot in your bios chip won't set your laptop free, because some of the components are binary blobs from Intel&Co and there's a tall, long lasting, wall of indifference, on this issue:
+Flashing coreboot in your bios chip won't set your laptop free, because some of the components are compulsory binary blobs from Intel&Co and there's a tall, long lasting, wall of indifference, on this issue:
 * EC (Embedded Controller):  DO NOT TOUCH.
 * CPU Microcode: DO NOT TOUCH.
 * ME (Management Engine): DO NOT TOUCH.
 * GbE (Gigabit Ethernet): DO NOT TOUCH.
 * VGA option rom: you need it if you want graphics in SeaBIOS, but most payloads should work without it (text mode or corebootfb mode)
+* misc serialz and IDs entangling the whole machine here and there.
 
 By modifying one of those you could loose the laptop. Beware the dog... 
 
 = SPI chip & Programming methods =
 (based on: http://www.coreboot.org/Board:lenovo/x201 )
 
-It looks like inside the machine there's a special version of the LPC protocol, called FWH (Firmware Hub) and made by Intel starting from their ICH8 to support "movement of firmware from LPC to SPI" ( http://download.intel.com/design/chipsets/datashts/320572.pdf ), that leads to this:
+It looks like inside the machine there's a special version of the LPC protocol, called FWH (Firmware Hub) and made by Intel starting from their ICH8 to support "movement of firmware from LPC to SPI" ( ref: http://download.intel.com/design/chipsets/datashts/320572.pdf ), that leads to this:
 
  === Master Section ===
  FLMSTR1  0x0a0b0000
@@ -131,16 +134,9 @@ It looks like inside the machine there's a special version of the LPC protocol, 
 To program the flash chip there are 2+ ways.
 
 == External flasher ==
-For the first one proceeds as follows:
-* Turn off your laptop, remove battery and AC adapter.
-* Remove the keyboard.
-* Connect your external SPI flasher to the SPI chip which is under keyboard,
-around the position of trackpoint under protective layer. 
+Depending on the flasher you use, you may have to use separate 3.3V source. Make sure not to feed more than 3.3V ot the chip. I used buspirate as flasher and 3.3V power lines from another computer.
+I recommend using SOIC-8 clip (Example: POMONA 5250). The pinout is as follows, the colors are buspirate colors
 
-I recommend using SOIC-8 clip. Depending on the flasher you use, you may have to use separate
-3.3V source. Make sure not to feed more than 3.3V ot the chip. I used
-buspirate as flasher and 3.3V power lines from another computer.
-The pinout is as follows, the colors are buspirate colors
   ===  front (display) ====
   3.3V (red)   N/C          violet (CLK)  MOSI (gray)
        |        |             |              |
@@ -148,12 +144,19 @@ The pinout is as follows, the colors are buspirate colors
   CS (white)   MISO (black) N/C           ground (brown)
   ===  back (touchpad) ===
 
+Proceed as follows:
+* Turn off your laptop, remove battery and AC adapter.
+* Remove the keyboard.
+* Connect your external SPI flasher to the SPI chip which is under keyboard,
+around the position of trackpoint under protective layer. 
+* Burn ...
+
 If you have trouble reading the chip successfully, the most common problems are
-*insufficient power supply 
-*bad contacts
-*too long wires
-*bad pinout
-The cable shipped with buspirate was too long, and needed to be trimmed.
+* insufficient power supply 
+* bad contacts
+* too long wires
+* bad pinout
+Example: the cable shipped with buspirate was too long, and needed to be trimmed.
 
 See also [http://flashrom.org/ISP In-System Programming]
 
@@ -172,6 +175,7 @@ Huffman variant. I've written a compressor for it but unfortunately it's not
 performant enough.
 
 == Other possible methods ==
+Using Windows and one of those:
 * Intel Flash Utility.
 * plash and winplash.
 * crisis and wincrisis (see: https://forums.lenovo.com/t5/ThinkPad-T400-T500-and-newer-T/T410-BIOS-restore/td-p/1739395/highlight/true ).
@@ -187,10 +191,7 @@ The flash chip in X201 is divided roughly in 4 regions:
 Descriptor and bootblock are read-only. ME firmware is not readable.
 Rewriteable region can be rewritten easily with flashrom.
 
-For coreboot we need to preserve descriptor and ME firmware while overwriting
-rewriteable region and bootblock. 
-
-We need to make the file rom.layout to allow flashrom to write the right parts of the flash chip, only.
+We need to make the file rom.layout to allow flashrom to preserve descriptor and ME firmware while overwriting rewriteable region and bootblock.
 
 make.layout example (X201):
  000000000:00000fff fd
@@ -227,8 +228,6 @@ it will also print the chip:
 '''But as in this case, flashrom might misidentify the chip''', this output is from this MX25L6445E.
 
 visually verify your chip's part number and find an [http://www.macronix.com/QuickPlace/hq/PageLibrary4825740B00298A3B.nsf/h_Index/3F21BAC2E121E17848257639003A3146/$File/MX25L6445E,%203V,%2064Mb,%20v1.8.pdf appropriate datasheet ]
-
-=>verify that its voltage matches with the programmer voltage...
 
 = Flashing =
 For your courtesy there is a T410 whitelisted version of flashrom in https://github.com/mfp19/flashrom . Otherwhise you have to enable the -pinternal:laptop=force_I_want_a_brick flag.
