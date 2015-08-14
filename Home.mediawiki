@@ -16,7 +16,7 @@
 
 (The following is copied from http://www.coreboot.org/Board:lenovo/x201 )
 
-== Status ==
+= Status =
 Thanks for your interest in Lenovo X201 port.
 
 Issues:
