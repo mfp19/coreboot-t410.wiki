@@ -1,6 +1,8 @@
 = Lenovo ThinkPad T410 =
 Thanks for your interest in Lenovo ThinkPad T410 port. T410 is exactly the same platform of the X201 (Core iX Westmere + Intel QM57). The X201 is the 'air version' of the T410; they used low power CPUs ( Core iX *LM instead of Core iX *M) and removed the Ricoh SD reader, to make it lighter and thinner.
 
+For this reasons the X201 code already in the coreboot repo needs minor changes only.
+
 == T410 lspci -nn ==
 
   1 00:00.0 Host bridge [0600]: Intel Corporation Core Processor DRAM Controller [8086:0044] (rev 02)
@@ -72,11 +74,15 @@ Thanks for your interest in Lenovo ThinkPad T410 port. T410 is exactly the same 
 = Status =
 
 == To do ==
-* compare devicetree.cb to lspci
-* tweak romstage.c for gpios
+* compare X201 devicetree.cb to T410 ( lspci -nnvvxxx )
+* tweak X201 romstage.c for T410 GPIOs ( coreboot/util/inteltool )
 * acpi
 * something else?
-* make rom.layout
+* make rom.layout (for flashrom, T410 whitelisted version in https://github.com/mfp19/flashrom )
+
+== Done ==
+* copy coreboot/src/mainboard/lenovo/x201 to coreboot/src/mainboard/lenovo/t410
+* replace all occurences of x201 with t410 (case insensitive)
 
 == To test ==
 * RAM module combinations of 4G+4G, 4G, 2G+2G,4G+2G, 2G
