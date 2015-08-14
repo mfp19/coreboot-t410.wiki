@@ -132,7 +132,7 @@ It looks like inside the machine there's a special version of the LPC protocol, 
 
 To program the flash chip there are 2+ ways.
 
-== External flasher ==
+== Preferred: external flasher ==
 Depending on the flasher you use, you may have to use separate 3.3V source. Make sure not to feed more than 3.3V ot the chip. I used buspirate as flasher and 3.3V power lines from another computer.
 I recommend using SOIC-8 clip (Example: POMONA 5250). The pinout is as follows, the colors are buspirate colors
 
@@ -157,7 +157,7 @@ The cable shipped with buspirate was too long, and needed to be trimmed. If you 
 
 See also [http://flashrom.org/ISP In-System Programming]
 
-== Unlock bootblock ==
+== Theoretic: unlock bootblock ==
 This method has never been successfully used but it's known that the
 locking mechanism is in bootblock itself and that original firmware has
 a way to update it.
@@ -171,7 +171,7 @@ modified block to fit into original space. The compression used is Lempel-Ziv-
 Huffman variant. I've written a compressor for it but unfortunately it's not
 performant enough.
 
-== Other possible methods ==
+== Esoteric: other possible methods ==
 Using Windows and one of those:
 * Intel Flash Utility.
 * plash and winplash.
