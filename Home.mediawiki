@@ -112,35 +112,10 @@ For this reasons the X201 code already in the coreboot repo needs minor changes 
 == Issues ==
 * Nothing works yet :)
 
-= Flashing =
+= Tools =
 (based on: http://www.coreboot.org/Board:lenovo/x201 )
 
-== Flash Layout ==
-The flash chip in X201 is divided roughly in 4 regions:
-
-* Descriptor (12K)
-* ME firmware (5M-12K)
-* Rewriteable flash (3M-96K)
-* Locked bootblock (96K)
-
-Descriptor and bootblock are read-only. ME firmware is not readable.
-Rewriteable region can be rewritten easily with flashrom.
-
-For coreboot we need to preserve descriptor and ME firmware while overwriting
-rewriteable region and bootblock. 
-
-We need to make the file rom.layout to allow flashrom to write the right parts of the flash chip, only.
-
-make.layout example (X201):
- 000000000:00000fff fd
- 000001000:00002fff gbe
- 000003000:004fffff me
- 000500000:007fffff bios
-
-Once we get the rom.layout file we can use flashrom layouts with the proper flashrom option:
-        -l, --layout <file>
-
-To achieve this there are 2 ways.
+To program the flash chip there are 2+ ways.
 
 === External flasher ===
 For the first one proceeds as follows:
@@ -172,8 +147,9 @@ See also [http://flashrom.org/ISP In-System Programming]
 === Unlock bootblock ===
 This method has never been successfully used but it's known that the
 locking mechanism is in bootblock itself and that original firmware has
-a way to update it as follows:
-* Flash an update of rewriteable region. On next boot bootblock parses the
+a way to update it.
+
+Flash an update of rewriteable region. On next boot bootblock parses the
 image and sees that it contains a compressed copy of new bootblock. That
 copy is uncompressed and flashed.
 A way to unlock the bootblock would be to modify a firmware update to have a
@@ -181,6 +157,31 @@ copy of bootblock without protection. For this you need to compress the
 modified block to fit into original space. The compression used is Lempel-Ziv-
 Huffman variant. I've written a compressor for it but unfortunately it's not
 performant enough.
+
+== Flash Layout ==
+The flash chip in X201 is divided roughly in 4 regions:
+
+* Descriptor (12K)
+* ME firmware (5M-12K)
+* Rewriteable flash (3M-96K)
+* Locked bootblock (96K)
+
+Descriptor and bootblock are read-only. ME firmware is not readable.
+Rewriteable region can be rewritten easily with flashrom.
+
+For coreboot we need to preserve descriptor and ME firmware while overwriting
+rewriteable region and bootblock. 
+
+We need to make the file rom.layout to allow flashrom to write the right parts of the flash chip, only.
+
+make.layout example (X201):
+ 000000000:00000fff fd
+ 000001000:00002fff gbe
+ 000003000:004fffff me
+ 000500000:007fffff bios
+
+Once we get the rom.layout file we can use flashrom layouts with the proper flashrom option:
+        -l, --layout <file>
 
 == Identify the regions ==
  [root@x201 ~]# flashrom -r bios.bin -pinternal:laptop=force_I_want_a_brick
@@ -211,7 +212,7 @@ visually verify your chip's part number and find an [http://www.macronix.com/Qui
 
 =>verify that its voltage matches with the programmer voltage...
 
-== Flashing ==
+= Flashing =
 For your courtesy there is a T410 whitelisted version of flashrom in https://github.com/mfp19/flashrom . Otherwhise you have to enable the -pinternal:laptop=force_I_want_a_brick flag.
 
 * Read the flash. Twice. Compare the files to be sure. Save a copy of it on external media.
