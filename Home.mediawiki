@@ -183,7 +183,7 @@ modified block to fit into original space. The compression used is Lempel-Ziv-
 Huffman variant. I've written a compressor for it but unfortunately it's not
 performant enough.
 
-===identify the regions===
+== Identify the regions ==
  [root@x201 ~]# flashrom -r bios.bin -pinternal:laptop=force_I_want_a_brick
  flashrom v0.9.6.1-r1563 on Linux 3.10-1-grml-amd64 (x86_64)
  flashrom is free software, get the source code at http://www.flashrom.org
