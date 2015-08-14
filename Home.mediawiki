@@ -112,7 +112,7 @@ For this reasons the X201 code already in the coreboot repo needs minor changes 
 == Issues ==
 * Nothing works yet :)
 
-= Tools =
+= Flash Methods =
 (based on: http://www.coreboot.org/Board:lenovo/x201 )
 
 To program the flash chip there are 2+ ways.
@@ -158,12 +158,12 @@ modified block to fit into original space. The compression used is Lempel-Ziv-
 Huffman variant. I've written a compressor for it but unfortunately it's not
 performant enough.
 
-== Other possible ways ==
+== Other possible methods ==
 * Intel Flash Utility.
 * plash and winplash.
 * wincrisis.
 
-== Flash Layout ==
+= Flash Layout =
 The flash chip in X201 is divided roughly in 4 regions:
 
 * Descriptor (12K)
@@ -188,7 +188,7 @@ make.layout example (X201):
 Once we get the rom.layout file we can use flashrom layouts with the proper flashrom option:
         -l, --layout <file>
 
-== Identify the regions ==
+= Identify the regions =
  [root@x201 ~]# flashrom -r bios.bin -pinternal:laptop=force_I_want_a_brick
  flashrom v0.9.6.1-r1563 on Linux 3.10-1-grml-amd64 (x86_64)
  flashrom is free software, get the source code at http://www.flashrom.org
