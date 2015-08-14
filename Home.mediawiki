@@ -78,11 +78,10 @@ For this reasons the X201 code already in the coreboot repo needs minor changes 
 
 == To do ==
 * replace all occurences of x201 with t410 (case insensitive)
-* compare X201 devicetree.cb to T410 ( lspci -nnvvxxx )
-* tweak X201 romstage.c for T410 GPIOs ( coreboot/util/inteltool )
-* acpi
+* adapt X201's devicetree.cb to T410 (ramint, lspci -nnvvxxx )
+* adapt X201's romstage.c to T410 (gpios, coreboot/util/inteltool )
+* acpi ...
 * something else?
-* make rom.layout (for flashrom, T410 whitelisted version in https://github.com/mfp19/flashrom )
 
 == To test ==
 * RAM module combinations of 4G+4G, 4G, 2G+2G,4G+2G, 2G
@@ -111,9 +110,13 @@ For this reasons the X201 code already in the coreboot repo needs minor changes 
 
 == Proprietary components ==
 * CPU Microcode: DO NOT CARE.
-* ME (Management Engine): DO NOT TOUCH.
 * EC (Embedded Controller):  DO NOT TOUCH.
+* ME (Management Engine): DO NOT TOUCH.
+* GbE (Gigabit Ethernet): DO NOT TOUCH.
 * (optional) VGA option rom: you need it if you want graphics in SeaBIOS, but most payloads should work without it (text mode or corebootfb mode)
+
+== Layout ==
+We need to make rom.layout to allow flashrom to write the right regions of the flash. There is a T410 whitelisted version of flashrom, in https://github.com/mfp19/flashrom .
 
 Flash in X201 is divided roughly in 4 parts:
 
@@ -126,11 +129,9 @@ Descriptor and bootblock are read-only. ME firmware is not readable.
 Rewriteable region can be rewritten easily with flashrom.
 
 For coreboot we need to preserve descriptor and ME firmware while overwriting
-rewriteable region and bootblock. To achieve this there are 2 ways:
+rewriteable region and bootblock. To achieve this there are 2 ways.
 
-* External flasher.
-* Unlock bootblock
-
+=== External flasher ===
 For the first one proceeds as follows:
 * Turn off your laptop, remove battery and AC adapter.
 * Remove the keyboard.
@@ -171,7 +172,8 @@ See also [http://flashrom.org/ISP In-System Programming]
 * Compile coreboot. Remember to enable HAVE_IFD and HAVE_ME_BIN
 * Flash the resulting build/coreboot.rom
 
-The other way has never been successfully used but it's known that the
+=== Unlock bootblock ===
+This method has never been successfully used but it's known that the
 locking mechanism is in bootblock itself and that original firmware has
 a way to update it as follows:
 * Flash an update of rewriteable region. On next boot bootblock parses the
@@ -219,7 +221,7 @@ X201 Layout
  000001000:00002fff gbe
  000003000:004fffff me
  000500000:007fffff bios
- 
 
+== Flashing == 
 To flash only the bios partition (coreboot) do:
  flashrom -l <layout> -i bios -w coreboot.rom
