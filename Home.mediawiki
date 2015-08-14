@@ -68,13 +68,15 @@ For this reasons the X201 code already in the coreboot repo needs minor changes 
  < 0d:00.3 FireWire (IEEE 1394) [0c00]: Ricoh Co Ltd R5C832 PCIe IEEE 1394 Controller [1180:e832] (rev 01)
  > 02:00.0 Network controller [0280]: Intel Corporation Centrino Ultimate-N 6300 [8086:4238] (rev 35)
 
-== Proprietary components ==
+== Proprietary BIOS components ==
 Flashing coreboot in your bios chip won't set your laptop free, because some of the components are binary blobs from Intel&Co and there's a tall, long lasting, wall of indifference, on this issue:
-* CPU Microcode: DO NOT TOUCH.
 * EC (Embedded Controller):  DO NOT TOUCH.
+* CPU Microcode: DO NOT TOUCH.
 * ME (Management Engine): DO NOT TOUCH.
 * GbE (Gigabit Ethernet): DO NOT TOUCH.
-* (optional) VGA option rom: you need it if you want graphics in SeaBIOS, but most payloads should work without it (text mode or corebootfb mode)
+* VGA option rom: you need it if you want graphics in SeaBIOS, but most payloads should work without it (text mode or corebootfb mode)
+
+By modifying one of those you could loose the laptop. Beware the dog... 
 
 = Status =
 
@@ -110,8 +112,21 @@ Flashing coreboot in your bios chip won't set your laptop free, because some of 
 == Issues ==
 * Nothing works yet :)
 
-= Flash Methods =
+= SPI chip & Programming methods =
 (based on: http://www.coreboot.org/Board:lenovo/x201 )
+
+It looks like inside the machine there's a special version of the LPC protocol, called FWH (Firmware Hub) and made by Intel starting from their ICH8 to support "movement of firmware from LPC to SPI" ( http://download.intel.com/design/chipsets/datashts/320572.pdf ), that leads to this:
+
+ === Master Section ===
+ FLMSTR1  0x0a0b0000
+ FLMSTR2  0x0c0d0000
+ FLMSTR3  0x08080118
+
+ --- Details ---
+       Descr. BIOS ME GbE Platf.
+ BIOS    r     rw      rw
+ ME      r         rw  rw
+ GbE                   rw
 
 To program the flash chip there are 2+ ways.
 
