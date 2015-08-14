@@ -115,7 +115,20 @@ For this reasons the X201 code already in the coreboot repo needs minor changes 
 = Flashing =
 (based on: http://www.coreboot.org/Board:lenovo/x201 )
 
-== Layout ==
+== Flash Layout ==
+The flash chip in X201 is divided roughly in 4 regions:
+
+* Descriptor (12K)
+* ME firmware (5M-12K)
+* Rewriteable flash (3M-96K)
+* Locked bootblock (96K)
+
+Descriptor and bootblock are read-only. ME firmware is not readable.
+Rewriteable region can be rewritten easily with flashrom.
+
+For coreboot we need to preserve descriptor and ME firmware while overwriting
+rewriteable region and bootblock. 
+
 We need to make the file rom.layout to allow flashrom to write the right parts of the flash chip, only.
 
 make.layout example (X201):
@@ -127,20 +140,7 @@ make.layout example (X201):
 Once we get the rom.layout file we can use flashrom layouts with the proper flashrom option:
         -l, --layout <file>
 
-== Flash Regions ==
-
-Flash in X201 is divided roughly in 4 parts:
-
-* Descriptor (12K)
-* ME firmware (5M-12K)
-* Rewriteable flash (3M-96K)
-* Locked bootblock (96K)
-
-Descriptor and bootblock are read-only. ME firmware is not readable.
-Rewriteable region can be rewritten easily with flashrom.
-
-For coreboot we need to preserve descriptor and ME firmware while overwriting
-rewriteable region and bootblock. To achieve this there are 2 ways.
+To achieve this there are 2 ways.
 
 === External flasher ===
 For the first one proceeds as follows:
@@ -160,11 +160,6 @@ The pinout is as follows, the colors are buspirate colors
   CS (white)   MISO (black) N/C           ground (brown)
   ===  back (touchpad) ===
 
-* Read the flash. Twice. Compare the files to be sure. Save a copy of it on external media.
- flashrom -p <yourprogrammer> -r flash.bin
- flashrom -p <yourprogrammer> -r flash2.bin
- diff flash.bin flash2.bin
-
 If you have trouble reading the chip successfully, the most common problems are
 *insufficient power supply 
 *bad contacts
@@ -173,15 +168,6 @@ If you have trouble reading the chip successfully, the most common problems are
 The cable shipped with buspirate was too long, and needed to be trimmed.
 
 See also [http://flashrom.org/ISP In-System Programming]
-
-
-* Recover descriptor and me firmare:
-  dd if=flash.bin of=coreboot/3rdparty/mainboard/lenovo/x201/descriptor.bin \
-    count=12288 bs=1M iflag=count_bytes
-  dd if=flash.bin of=coreboot/3rdparty/mainboard/lenovo/x201/me.bin \
-    skip=12288 count=5230592 bs=1M iflag=count_bytes,skip_bytes
-* Compile coreboot. Remember to enable HAVE_IFD and HAVE_ME_BIN
-* Flash the resulting build/coreboot.rom
 
 === Unlock bootblock ===
 This method has never been successfully used but it's known that the
@@ -226,7 +212,20 @@ visually verify your chip's part number and find an [http://www.macronix.com/Qui
 =>verify that its voltage matches with the programmer voltage...
 
 == Flashing ==
-For your courtesy there is a T410 whitelisted version of flashrom in https://github.com/mfp19/flashrom . Otherwhise you have to enable the "I want to brick" flag.
+For your courtesy there is a T410 whitelisted version of flashrom in https://github.com/mfp19/flashrom . Otherwhise you have to enable the -pinternal:laptop=force_I_want_a_brick flag.
+
+* Read the flash. Twice. Compare the files to be sure. Save a copy of it on external media.
+ flashrom -p <yourprogrammer> -r flash.bin
+ flashrom -p <yourprogrammer> -r flash2.bin
+ diff flash.bin flash2.bin
+
+* Recover descriptor and me firmware:
+  dd if=flash.bin of=coreboot/3rdparty/mainboard/lenovo/x201/descriptor.bin \
+    count=12288 bs=1M iflag=count_bytes
+  dd if=flash.bin of=coreboot/3rdparty/mainboard/lenovo/x201/me.bin \
+    skip=12288 count=5230592 bs=1M iflag=count_bytes,skip_bytes
+* Compile coreboot. Remember to enable HAVE_IFD and HAVE_ME_BIN
+* Flash the resulting build/coreboot.rom
 
 To flash only the bios partition (coreboot) do:
  flashrom -l rom.layout -i bios -w coreboot.rom
