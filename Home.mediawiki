@@ -123,7 +123,7 @@ Flashing coreboot in your bios chip won't set your laptop free, because some of 
 * ME (Management Engine): DO NOT TOUCH.
 * GbE (Gigabit Ethernet): DO NOT TOUCH.
 * VGA option rom: you need it if you want graphics in SeaBIOS, but most payloads should work without it (text mode or corebootfb mode)
-* misc serialz and IDs entangling the whole machine here and there.
+* misc serialz and IDs entangling the whole machine here (S/N) and there (UUID).
 
 By modifying one of those you could loose the laptop. Beware the dog... 
 
