@@ -43,6 +43,7 @@
 My T410 don't have those features:
 * nVidia gpu.
 * Fingerprint reader.
+* Smartcard reader.
 * Digitizer.
 
 = Lenovo ThinkPad T410 =
