@@ -185,7 +185,7 @@ performant enough.
 
 == Esoteric: other possible methods ==
 Using Windows and one of those:
-* Intel Flash Utility.
+* Intel Flash Utility. (search for 'Intel System Tools' for your Intel AMT/ME, T410 has version 6.0 for IbexPeak)
 * plash and winplash.
 * crisis and wincrisis (see: https://forums.lenovo.com/t5/ThinkPad-T400-T500-and-newer-T/T410-BIOS-restore/td-p/1739395/highlight/true ).
 
@@ -213,6 +213,8 @@ Flashrom can identify the chip for you, example:
 
 If flashrom fail, you must visually identify your chip's part number and find an [http://www.macronix.com/QuickPlace/hq/PageLibrary4825740B00298A3B.nsf/h_Index/3F21BAC2E121E17848257639003A3146/$File/MX25L6445E,%203V,%2064Mb,%20v1.8.pdf appropriate datasheet ] then add the chip name to the command line, example:
  -c "MX25L6436E/MX25L6445E/MX25L6465E/MX25L6473E"
+
+My T410 have a MX25L6405D.
 
 == Identify the regions ==
 Read the flash.
