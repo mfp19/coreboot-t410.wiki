@@ -132,6 +132,14 @@ By modifying one of those you could loose the laptop. Beware the dog...
 * http://invisiblethingslab.com/resources/misc09/Quest%20To%20The%20Core%20%28public%29.pdf
 * http://me.bios.io/ 
 
+Then, well, beware Cerbero (three headed dog)... 
+
+* (60s) https://www.youtube.com/watch?v=OgtQj8O92eI
+* (80s) https://www.youtube.com/watch?v=KsS0cvTxU-8
+* (90s) https://www.youtube.com/watch?v=YnuZjQD4C2E
+
+... and if you are still alive, not in prison, and you still can use your credit cards to buy technology without a fake postman to deliver it to you after a private shipping company denied their services to you and the neighbour is looking at you badly from the kitchen window because someone told her that you kill elders and rape kids, [https://www.youtube.com/watch?v=TlTKhPkZSJo chill out a bit], because you are a lucky one. But make yourself a favor: before continuing with your reversing attempt to set you free, give up your email and train some good pigeons for message delivery. It's underachieving but way safer for your person.
+
 = SPI chip & Programming methods =
 It looks like inside the machine there's a special version of the LPC protocol, called FWH (Firmware Hub) and made by Intel starting from their ICH8 to support [http://download.intel.com/design/chipsets/datashts/320572.pdf movement of firmware from LPC to SPI], that leads to this:
 
