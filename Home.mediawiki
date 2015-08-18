@@ -118,49 +118,6 @@ For this reasons the X201 code already in the coreboot repo needs minor changes 
 
 Other differences can be seen on the USB bus.
 
-= Proprietary BIOS components =
-Flashing coreboot in your bios chip won't set your laptop free, because some of the components are compulsory binary blobs from Intel&Co and there's a tall, long lasting, wall of indifference, on this issue:
-* EC (Embedded Controller):  DO NOT TOUCH.
-* CPU Microcode: DO NOT TOUCH.
-* ME (Management Engine): DO NOT TOUCH.
-* GbE (Gigabit Ethernet): DO NOT TOUCH.
-* VGA option rom: you need it if you want graphics in SeaBIOS, but most payloads should work without it (text mode or corebootfb mode)
-* misc serialz and IDs entangling the whole machine here (S/N) and there (UUID) in the idiocratic attempt to close the gap between a machine and its owner, so that the legal department can assert accountability on insider trading cases, without lies to the prosecutor office.
-
-By modifying one of those you could loose the laptop. Beware the dog... 
-
-... but If you actually think that you can talk with the animals, well, no worry: you are not crazy. Here some resources to get to the (tipping) point:
-* http://invisiblethingslab.com/resources/misc09/Quest%20To%20The%20Core%20%28public%29.pdf
-* http://me.bios.io/ 
-
-Starting from the first Intel PCHM (Calpella, IbexPeak+Nehalem), every generation of Core iX processors brought to a new arch change (ex: moving the DRAM controller form the northbridge to the CPU die; moving the northbridge and the southbridge into the same die; finally, with Intel Skylake, moving everything into the same die) that modified the whole 'secure boot' process. So, parts of the ME falled deeper and deeper into the obscurity. As far as I understand the T410 (5th gen chipset, and its ME/AMT 6.0) have chances to be set free because the only foreseeable extra limits, compared to the older ones (ICHx) are: ME read-locked flash region, and a new cryptographic algo in the extracted blob.
-Newer chip-not-sets (6th generation, Cougar Point; 7th gen, Panther Point; 8th gen, Lynx Point) are worse. And the last one (Intel Skylake) is the definitive one: "The major expected changes between the Haswell and Skylake architectures include ... the integration of the Platform Controller Hub (PCH) onto the die for Skylake's H, U and Y variants, effectively following a system-on-chip (SoC) design layout." ( https://en.wikipedia.org/wiki/Skylake_%28microarchitecture%29 )
-The hope is still the same that was in place when the first [https://en.wikipedia.org/wiki/Clipper_chip Clipper Chip] appeared: Intel would split its effort in two, one to support the corporate world (ie: cost-based choices of their equipment, to increase efficiency and security of the organization), and a new one to support the human rights (ie: release the FSP source code so that individuals can take full control over their own tools, for own safety).
-
-(Philosophy follows)
-
-For this reason, today, you must beware a worst animal than a dog: Cerbero, a three headed dog!!!
-
-Three heads:
-* (60s) https://www.youtube.com/watch?v=OgtQj8O92eI
-* (80s) https://www.youtube.com/watch?v=KsS0cvTxU-8
-* (00s) https://www.youtube.com/watch?v=YnuZjQD4C2E
-
-... and if you are still alive, not in prison, and you still can use your credit cards to buy technology without a fake postman to deliver it to you after a private shipping company denied their services to you, and the neighbour is not looking at you badly from the kitchen window because someone told her that you kill elders and rape kids, [https://www.youtube.com/watch?v=TlTKhPkZSJo chill out a bit], because you are a lucky [https://www.youtube.com/watch?v=pV4JKb2IP7M one]. Wondering what was that road train that stepped over your body, asking around if someone had the chance to take the plate number of it ... but alive.
-Just make yourself a favour: before continuing with your reversing attempt to set you free, give up your email, and train some good [https://www.youtube.com/watch?v=2gvk3WkuMMg pigeons] for message delivery. It's underachieving from the engineering perspective but way safer for your [https://www.youtube.com/watch?v=Nd6qN167wKo person]. Way safer.
-Because there are an horde of [https://www.youtube.com/watch?v=0sw54Pdh_m8 70s, 90s, and counting, Middle Men] that missed [https://www.youtube.com/watch?v=o-PO6pIo3s4 the whole thing], examples:
- Managers: http://news.bbc.co.uk/2/hi/asia-pacific/4396831.stm
- System Integrators: https://www.crowdsupply.com/purism/librem-15
- Journalists: http://surveillance.rsf.org/en/hacking-team/
- Industry Leaders: http://www.zdnet.com/article/oracle-to-sinner-customers-reverse-engineering-is-a-sin-youd-better-pack-it-in/
-
-At this point in time someone should have notice that the FYCs are the ones that loved Data Mining, Data Analysis, and Behavioural Sciences, all things that lead to believe in ... an Oracle; any: shamans, magicians, TV, computers, clerics, smartphones, credit cards ... whatever.
-I tell you more: [https://en.wikipedia.org/wiki/Larry_Ellison Oracle's CEO] in 2014 "was listed by Forbes as the third-wealthiest man in America and as the fifth-wealthiest person in the world, with a fortune of $56.2 billion". Compared to that one, [https://en.wikipedia.org/wiki/Mark_Zuckerberg Zucky] is a poor paedophilia victim.
-
-[https://en.wikipedia.org/wiki/Cypherpunk Good luck].
-
-(End Of Philosophy)
-
 = SPI chip & Programming methods =
 To program the flash chip there are 3+ ways: external, internal, martian. The first one is the only known to succeed.
 
@@ -308,3 +265,49 @@ Once you got your current bios backup, you must extract descriptor and ME from i
  flashrom -l rom.layout -i bios -w coreboot.rom
 
 Welcome to Coreboot.
+
+= Proprietary BIOS components =
+Flashing coreboot in your bios chip won't set your laptop free, because some of the components are compulsory binary blobs from Intel&Co and there's a tall, long lasting, wall of indifference, on this issue:
+* EC (Embedded Controller):  DO NOT TOUCH.
+* CPU Microcode: DO NOT TOUCH.
+* ME (Management Engine): DO NOT TOUCH.
+* GbE (Gigabit Ethernet): DO NOT TOUCH.
+* VGA option rom: you need it if you want graphics in SeaBIOS, but most payloads should work without it (text mode or corebootfb mode)
+* misc serialz and IDs entangling the whole machine here (S/N) and there (UUID) in the idiocratic attempt to close the gap between a machine and its owner, so that the legal department can assert accountability on insider trading cases, without lies to the prosecutor office.
+
+By modifying one of those you could loose the laptop. Beware the dog... 
+
+... but If you actually think that you can talk with the animals, well, no worry: you are not crazy. Here some resources to get to the (tipping) point:
+* http://invisiblethingslab.com/resources/misc09/Quest%20To%20The%20Core%20%28public%29.pdf
+* http://me.bios.io/ 
+
+Starting from the first Intel PCH (Calpella, IbexPeak+Nehalem), every generation of Core iX processors brought to a new arch change (ex: moving the DRAM controller form the northbridge to the CPU die; moving the northbridge and the southbridge into the same die; finally, with Intel Skylake, moving everything into the same die) that modified the whole 'secure boot' process. So, parts of the ME falled deeper and deeper into the obscurity.
+
+Newer chip-not-sets (6th generation, Cougar Point; 7th gen, Panther Point; 8th gen, Lynx Point) are even worse. And the last one (Intel Skylake) is the definitive one: [https://en.wikipedia.org/wiki/Skylake_%28microarchitecture%29 The major expected changes between the Haswell and Skylake architectures include ... the integration of the Platform Controller Hub (PCH) onto the die for Skylake's H, U and Y variants, effectively following a system-on-chip (SoC) design layout.].
+As far as I understand the T410 (5th gen chipset, and its ME/AMT 6.0) have chances to be set free because the only foreseeable extra limits, compared to the older ones (ICHx) are: ME read-locked flash region, and a new cryptographic algo in the extracted blob.
+
+(Philosophy follows)
+
+For this reason, today, you must beware a worst animal than a dog: Cerbero, a three headed dog!!!
+
+Three heads:
+* (60s) https://www.youtube.com/watch?v=OgtQj8O92eI
+* (80s) https://www.youtube.com/watch?v=KsS0cvTxU-8
+* (00s) https://www.youtube.com/watch?v=YnuZjQD4C2E
+
+... and if you are still alive, not in prison, and you still can use your credit cards to buy technology without a fake postman to deliver it to you after a private shipping company denied their services to you, and the neighbour is not looking at you badly from the kitchen window because someone told her that you kill elders and rape kids, [https://www.youtube.com/watch?v=TlTKhPkZSJo chill out a bit], because you are a lucky [https://www.youtube.com/watch?v=pV4JKb2IP7M one]. Wondering what was that road train that stepped over your body, asking around if someone had the chance to take the plate number of it ... but alive.
+Just make yourself a favour: before continuing with your reversing attempt to set you free, give up your email, and train some good [https://www.youtube.com/watch?v=2gvk3WkuMMg pigeons] for message delivery. It's underachieving from the engineering perspective but way safer for your [https://www.youtube.com/watch?v=Nd6qN167wKo person]. Way safer.
+Because there are an horde of [https://www.youtube.com/watch?v=0sw54Pdh_m8 70s, 90s, and counting, Middle Men] that missed [https://www.youtube.com/watch?v=o-PO6pIo3s4 the whole thing], examples:
+ Managers: http://news.bbc.co.uk/2/hi/asia-pacific/4396831.stm
+ System Integrators: https://www.crowdsupply.com/purism/librem-15
+ Journalists: http://surveillance.rsf.org/en/hacking-team/
+ Industry Leaders: http://www.zdnet.com/article/oracle-to-sinner-customers-reverse-engineering-is-a-sin-youd-better-pack-it-in/
+
+The hope is still the same that was in place when the first [https://en.wikipedia.org/wiki/Clipper_chip Clipper Chip] appeared: Intel would split its effort in two, one to support the corporate world (ie: cost-based choices of their equipment, to increase efficiency and security of the organization), and a new one to support the human rights (ie: release the FSP source code so that individuals can take full control over their own tools, for own safety).
+
+At this point in time someone should have notice that the FYCs are the ones that loved Data Mining, Data Analysis, and Behavioural Sciences, all things that lead to believe in ... an Oracle; any: shamans, magicians, TV, computers, clerics, smartphones, credit cards ... whatever.
+I tell you more: [https://en.wikipedia.org/wiki/Larry_Ellison Oracle's CEO] in 2014 "was listed by Forbes as the third-wealthiest man in America and as the fifth-wealthiest person in the world, with a fortune of $56.2 billion". Compared to that one, [https://en.wikipedia.org/wiki/Mark_Zuckerberg Zucky] is a poor paedophilia victim.
+
+[https://en.wikipedia.org/wiki/Cypherpunk Good luck].
+
+(End Of Philosophy)
