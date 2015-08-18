@@ -132,14 +132,21 @@ By modifying one of those you could loose the laptop. Beware the dog...
 * http://invisiblethingslab.com/resources/misc09/Quest%20To%20The%20Core%20%28public%29.pdf
 * http://me.bios.io/ 
 
-Then, well, beware Cerbero (three headed dog)... 
+Starting from the first Intel PCHM (Calpella, IbexPeak+Nehalem), every generation of Core iX processors brought to a new arch change (ex: moving the DRAM controller form the northbridge to the southbridge; moving the northbridge and the southbridge into the same chip; etc) that modified the whole 'secure boot' process. So, parts of the ME falled deeper and deeper into the obscurity. As far as I understand the T410 (5th gen chipset, and its ME/AMT 6.0) have chances because the only foreseeable extra limits, compared to the older ones (ICHx) are: ME read-locked flash region, a new cryptographic algo in the extracted blob.
+Newer chip-not-sets (6th generation, Cougar Point; 7th gen, Panther Point; 8th gen, Lynx Point) are worse. And the last one (Intel Skylake) is the definitive one: "The major expected changes between the Haswell and Skylake architectures include ... the integration of the Platform Controller Hub (PCH) onto the die for Skylake's H, U and Y variants, effectively following a system-on-chip (SoC) design layout." ( https://en.wikipedia.org/wiki/Skylake_%28microarchitecture%29 )
+The hope is still the same that was in place when the first [https://en.wikipedia.org/wiki/Clipper_chip Clipper Chip] appeared: Intel would split its effort in two, one to support the corporate world (ie: cost-based choices of their equipment), and a new one to support the human rights (ie: release the FSP code so that individuals can take full control over their own tools).
 
+(Fun time follows)
+
+For this reason, today, you must beware a worst animal: Cerbero, a three headed dog!!!
+
+Three heads:
 * (60s) https://www.youtube.com/watch?v=OgtQj8O92eI
 * (80s) https://www.youtube.com/watch?v=KsS0cvTxU-8
 * (00s) https://www.youtube.com/watch?v=YnuZjQD4C2E
 
-... and if you are still alive, not in prison, and you still can use your credit cards to buy technology without a fake postman to deliver it to you after a private shipping company denied their services to you, and the neighbour is not looking at you badly from the kitchen window because someone told her that you kill elders and rape kids, [https://www.youtube.com/watch?v=TlTKhPkZSJo chill out a bit], because you are a lucky [https://www.youtube.com/watch?v=pV4JKb2IP7M one].
-But make yourself a favor: before continuing with your reversing attempt to set you free, give up your email and train some good [https://www.youtube.com/watch?v=2gvk3WkuMMg pigeons] for message delivery. It's underachieving but way safer for your [https://www.youtube.com/watch?v=Nd6qN167wKo person].
+... and if you are still alive, not in prison, and you still can use your credit cards to buy technology without a fake postman to deliver it to you after a private shipping company denied their services to you, and the neighbour is not looking at you badly from the kitchen window because someone told her that you kill elders and rape kids, [https://www.youtube.com/watch?v=TlTKhPkZSJo chill out a bit], because you are a lucky [https://www.youtube.com/watch?v=pV4JKb2IP7M one]. Wondering what was that road train that stepped over your body, asking around if someone had the chance to take the plate number of it ... but alive.
+Just make yourself a favour: before continuing with your reversing attempt to set you free, give up your email, and train some good [https://www.youtube.com/watch?v=2gvk3WkuMMg pigeons] for message delivery. It's underachieving from the engineering perspective but way safer for your [https://www.youtube.com/watch?v=Nd6qN167wKo person]. Way safer.
 Because there are an horde of [https://www.youtube.com/watch?v=0sw54Pdh_m8 70s, 90s, and counting, Middle Men] that missed [https://www.youtube.com/watch?v=o-PO6pIo3s4 the whole thing], examples:
  Management: http://news.bbc.co.uk/2/hi/asia-pacific/4396831.stm
  System Integrators: https://www.crowdsupply.com/purism/librem-15
