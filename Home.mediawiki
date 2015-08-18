@@ -136,7 +136,7 @@ Starting from the first Intel PCHM (Calpella, IbexPeak+Nehalem), every generatio
 Newer chip-not-sets (6th generation, Cougar Point; 7th gen, Panther Point; 8th gen, Lynx Point) are worse. And the last one (Intel Skylake) is the definitive one: "The major expected changes between the Haswell and Skylake architectures include ... the integration of the Platform Controller Hub (PCH) onto the die for Skylake's H, U and Y variants, effectively following a system-on-chip (SoC) design layout." ( https://en.wikipedia.org/wiki/Skylake_%28microarchitecture%29 )
 The hope is still the same that was in place when the first [https://en.wikipedia.org/wiki/Clipper_chip Clipper Chip] appeared: Intel would split its effort in two, one to support the corporate world (ie: cost-based choices of their equipment, to increase efficiency and security of the organization), and a new one to support the human rights (ie: release the FSP source code so that individuals can take full control over their own tools, for own safety).
 
-(Fun time follows)
+(Philosophy follows)
 
 For this reason, today, you must beware a worst animal than a dog: Cerbero, a three headed dog!!!
 
@@ -155,7 +155,11 @@ Because there are an horde of [https://www.youtube.com/watch?v=0sw54Pdh_m8 70s, 
 
 [https://en.wikipedia.org/wiki/Cypherpunk Good luck].
 
+(End Of Philosophy)
+
 = SPI chip & Programming methods =
+To program the flash chip there are 3+ ways: external, internal, martian. The first one is the only known to succeed.
+
 It looks like inside the machine there's a special version of the LPC protocol, called FWH (Firmware Hub) and made by Intel starting from their ICH8 to support [http://download.intel.com/design/chipsets/datashts/320572.pdf movement of firmware from LPC to SPI], that leads to this:
 
  === Master Section ===
@@ -169,9 +173,16 @@ It looks like inside the machine there's a special version of the LPC protocol, 
  ME      r         rw  rw
  GbE                   rw
 
-To program the flash chip there are 2+ ways.
+As you can see a running system (BIOS row, ME column) can't read/write the ME region; making impossible for any software running on the machine, to access it. In theory.
+In practice:
+* use an external SPI programmer.
+* there are always backdoors from NSA and good fellows finding and sharing new exploits in Intel Shitem Tools; one day we could be able to recover 3-4Mb of that wasted flash precious space, to implement our own toys on our own computers.
 
-== Preferred: external flasher ==
+What happens thank to those Security Features is that the B.O.F.H. (tip: Bastard Operator From Hell; a remote AMT operator) can remotely update the ME (that have access to the whole system memory), but you, in front of your keyboard and your monitor, of your computer, can't. Thanks Intel, much appreciated. Much. Much. Cough... much.
+
+== External ==
+There are plenty external programmers to buy or implement yourself with Cheap Charlie electronics; the one described here is just a beautified cut&paste from the x201 page on the coreboot wiki.
+
 Depending on the flasher you use, you may have to use separate 3.3V source. Make sure not to feed more than 3.3V ot the chip. I used buspirate as flasher and 3.3V power lines from another computer.
 I recommend using SOIC-8 clip (Example: POMONA 5250). The pinout is as follows, the colors are buspirate colors
 
@@ -196,30 +207,30 @@ The cable shipped with buspirate was too long, and needed to be trimmed. If you 
 
 See also [http://flashrom.org/ISP In-System Programming]
 
-== Theoretic: unlock bootblock ==
-This method has never been successfully used but it's known that the
-locking mechanism is in bootblock itself and that original firmware has
-a way to update it.
+== Internal ==
+It's known that the locking mechanism is in bootblock itself and that original firmware has
+a way to update it. For this reason a way to unlock the bootblock would be: 
 
-Flash an update of rewriteable region. On next boot bootblock parses the
-image and sees that it contains a compressed copy of new bootblock. That
-copy is uncompressed and flashed.
-A way to unlock the bootblock would be to modify a firmware update to have a
-copy of bootblock without protection. For this you need to compress the
-modified block to fit into original space. The compression used is Lempel-Ziv-
-Huffman variant. I've written a compressor for it but unfortunately it's not
-performant enough.
+* Modify a firmware update to have a copy of bootblock without protection bit set on the other regions.
+* Flash the special update of rewritable region.
+* Reboot.
+* The bootblock parses the image and sees that it contains a compressed copy of new bootblock. That
+copy is uncompressed and flashed as a new bootblock.
 
-== Esoteric: other possible methods ==
+But this method has never been reported to be successfully used. For this you need to compress the modified block to fit into original space. The compression used is Lempel-Ziv-Huffman variant. There is a compressor for the modified block but unfortunately it's not performant enough.
+
+== Martian ==
 Using Windows and one of those:
 * Intel System Tools. (specific for your Intel AMT/ME, T410 has version 6.0 for IbexPeak)
 * phlash and winphlash.
 
 In theory using Intel System Tools (or phlash/winphlash) you can dump the entire flash, reconfigure the rom and reflash the chip. Last Lenovo bios update for T410 packs phlash (32 and 64 bit).
 
-In the case of brick you can use Crisis or WinCrisis to recover a bad flash that gave you a [https://forums.lenovo.com/t5/ThinkPad-T400-T500-and-newer-T/T410-BIOS-restore/td-p/1739395/highlight/true brick]. Theoretically.
+In the case of brick you can use Crisis or WinCrisis to recover a bad flash that gave you a [https://forums.lenovo.com/t5/ThinkPad-T400-T500-and-newer-T/T410-BIOS-restore/td-p/1739395/highlight/true brick]. Theoretically. Martianly.
 
-In practice on T410 I haven't been able to trigger the automatic bios reflash using a USB memory and the Fn+R (or Fn+B or Win+R or Win+B) at boot. The whole procedure it is supposed to be: disconnect battery, disconnect AC, insert USB memory, keep Fn+R, reconnect AC, push Poweron button, release Fn+R+Poweron, check USB memory LED blinking, wait 10+ minutes, reboot.
+In practice on T410 I haven't been able to trigger the automatic bios reflash using a USB memory and the Fn+R (or Fn+B or Win+R or Win+B) at boot. The whole procedure it is supposed to be: disconnect battery, disconnect AC, insert USB memory, keep Fn+R, reconnect AC, push Poweron button, release Fn+R+Poweron, check USB memory LED blinking, wait 10+ minutes, reboot. The Fn-R trick could be the way IBM wired the SMM execution mode to the keyboard in the old ICH models, but it doesn't work any more on PCH models.
+
+So, without having a viable software recovery procedure (nor an external flasher), I didn't investigate further the Martian option. Curious fact: every time I investigated this option installing crappy tools found around the net, a bad strip appeared on my display. The first one was blue, the second was red ... and I don't want 50 stars appearing during the next 50 attempts, covering my porno in the intimate moments between me and my laptop!
 
 = Flash Layout =
 The flash chip in T410 is divided roughly in 4 regions:
@@ -229,11 +240,11 @@ The flash chip in T410 is divided roughly in 4 regions:
 * Rewriteable flash (3M-96K)
 * Locked bootblock (96K)
 
-Descriptor and bootblock are read-only. ME firmware is not readable. Rewriteable region can be rewritten easily with flashrom.
+Descriptor and bootblock are read-only. ME firmware is not readable. Rewriteable region can be rewritten easily with flashrom. But flashrom refuses to read partially locked regions (because of the locked bootblock nested in the bios region); so it will always report a read failure unless you modify it to allow the read of "3M-96K" (see flashrom's ME page for patches).
 
 We need to make the file rom.layout to allow flashrom to preserve descriptor and ME firmware while overwriting rewriteable region and bootblock.
 
-For your courtesy there is a T410 whitelisted version of flashrom in https://github.com/mfp19/flashrom . Otherwhise you will have to add
+For your courtesy there is a T410 whitelisted version of flashrom in [https://github.com/mfp19/flashrom-t410 my github fork]. Otherwhise you will have to add
  -pinternal:laptop=force_I_want_a_brick 
 to flashrom command lines.
 
