@@ -128,6 +128,10 @@ Flashing coreboot in your bios chip won't set your laptop free, because some of 
 
 By modifying one of those you could loose the laptop. Beware the dog... 
 
+... but If you think that you can talk with the animals, well, no worry: you are not crazy. Here some resources to get to the (tipping) point:
+* http://invisiblethingslab.com/resources/misc09/Quest%20To%20The%20Core%20%28public%29.pdf
+* http://me.bios.io/ 
+
 = SPI chip & Programming methods =
 It looks like inside the machine there's a special version of the LPC protocol, called FWH (Firmware Hub) and made by Intel starting from their ICH8 to support [http://download.intel.com/design/chipsets/datashts/320572.pdf movement of firmware from LPC to SPI], that leads to this:
 
