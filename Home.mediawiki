@@ -214,10 +214,10 @@ a way to update it. For this reason a way to unlock the bootblock would be:
 * Modify a firmware update to have a copy of bootblock without protection bit set on the other regions.
 * Flash the special update of rewritable region.
 * Reboot.
-* The bootblock parses the image and sees that it contains a compressed copy of new bootblock. That
-copy is uncompressed and flashed as a new bootblock.
+* The bootblock parses the image and sees that it contains a compressed copy of new bootblock. That copy is uncompressed and flashed as a new bootblock.
 
-But this method has never been reported to be successfully used. For this you need to compress the modified block to fit into original space. The compression used is Lempel-Ziv-Huffman variant. There is a compressor for the modified block but unfortunately it's not performant enough.
+For this method to work you need to compress the modified block to fit into original space. The compression used is Lempel-Ziv-Huffman variant. There is a compressor for the modified block but unfortunately it's not performant enough.
+So, this method has never been reported to be successfully used. 
 
 == Martian ==
 Using Windows and one of those:
