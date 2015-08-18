@@ -1,6 +1,7 @@
 (based on: http://www.coreboot.org/Board:lenovo/x201 )
 
 = Status =
+I quickly checked the raminit and GPIOs part, and everything looks ... fine. There's the chance that the actual x201 code, renamed into t410 and modified to cope with Kconfig, will boot a T410 with minor quirks only. I didn't test it because the luck of a viable recovery procedure in the case of bad luck.
 
 == Issues ==
 * Nothing works yet :)
