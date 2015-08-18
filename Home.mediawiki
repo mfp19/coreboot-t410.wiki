@@ -264,3 +264,5 @@ Once you got your current bios backup, you must extract descriptor and ME from i
 * Compile coreboot. Remember to enable HAVE_IFD and HAVE_ME_BIN.
 * Flash the resulting build/coreboot.rom
  flashrom -l rom.layout -i bios -w coreboot.rom
+
+Welcome to Coreboot.
