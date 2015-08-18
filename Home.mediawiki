@@ -129,7 +129,7 @@ Flashing coreboot in your bios chip won't set your laptop free, because some of 
 By modifying one of those you could loose the laptop. Beware the dog... 
 
 = SPI chip & Programming methods =
-It looks like inside the machine there's a special version of the LPC protocol, called FWH (Firmware Hub) and made by Intel starting from their ICH8 to support "movement of firmware from LPC to SPI" ( ref: http://download.intel.com/design/chipsets/datashts/320572.pdf ), that leads to this:
+It looks like inside the machine there's a special version of the LPC protocol, called FWH (Firmware Hub) and made by Intel starting from their ICH8 to support [http://download.intel.com/design/chipsets/datashts/320572.pdf movement of firmware from LPC to SPI], that leads to this:
 
  === Master Section ===
  FLMSTR1  0x0a0b0000
@@ -188,10 +188,11 @@ Using Windows and one of those:
 * Intel System Tools. (specific for your Intel AMT/ME, T410 has version 6.0 for IbexPeak)
 * phlash and winphlash.
 
-In theory using Intel System Tools (or phlash/winphlash) you can dump the entire flash, reconfigure the rom and reflash the chip. Last Lenovo bios update for T410 packs phlhash (32 and 64 bit).
+In theory using Intel System Tools (or phlash/winphlash) you can dump the entire flash, reconfigure the rom and reflash the chip. Last Lenovo bios update for T410 packs phlash (32 and 64 bit).
 
 In the case of brick you can use Crisis or WinCrisis to recover a bad flash that gave you a [https://forums.lenovo.com/t5/ThinkPad-T400-T500-and-newer-T/T410-BIOS-restore/td-p/1739395/highlight/true brick]. Theoretically.
-In practice on T410 I haven't been able to trigger the automatic bios reflash using a USB memory and the Fn+R (or Fn+B or Win+R or Win+B) at boot. disconnect battery, disconnect AC, insert USB memory, keep Fn+R, reconnect AC, push Poweron button, release Fn+R+Poweron, check USB memory LED blinking, wait 15 minutes, reboot).
+
+In practice on T410 I haven't been able to trigger the automatic bios reflash using a USB memory and the Fn+R (or Fn+B or Win+R or Win+B) at boot. The whole procedure it is supposed to be: disconnect battery, disconnect AC, insert USB memory, keep Fn+R, reconnect AC, push Poweron button, release Fn+R+Poweron, check USB memory LED blinking, wait 10+ minutes, reboot.
 
 = Flash Layout =
 The flash chip in T410 is divided roughly in 4 regions:
@@ -243,11 +244,13 @@ rom.layout example:
 Once we got the rom.layout file we can use it with the proper flashrom option:
         -l, --layout <file>
 
-Currently flashrom uses the layout feature for writing only. The wiki http://flashrom.org/ME (third workaround) reports that there are some flashrom patches ( http://patchwork.coreboot.org/user/bundle/37/ ) to use the layout file for reading but they are locked behind an ident/confirm request.
+Currently flashrom uses the layout feature for writing only. [http://flashrom.org/ME Flashrom's ME page] (third workaround) reports that there are some flashrom [http://patchwork.coreboot.org/user/bundle/37/ patches] to use the layout file for reading but they are locked behind an ident/confirm request for which I've no credentials.
 
 If you can access the Intel System Tools, you can use those to read existing descriptor, gbe and bios regions. Probably more.
 
 = Flashing =
+Once you got your current bios backup, you must extract descriptor and ME from it, than compile coreboot using those two blobs, and then flash back the new coreboot.rom. Recipe: 
+
 * Read the flash the second time and compare the two files to be sure that there's no corruption in the backup.
  flashrom -VVV -p <yourprogrammer> -c <yourchip> -r flash2.bin
  diff flash.bin flash2.bin
