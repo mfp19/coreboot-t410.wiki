@@ -7,7 +7,7 @@
 
 == Done ==
 * copy coreboot/src/mainboard/lenovo/x201 to coreboot/src/mainboard/lenovo/t410
-* replace all occurences of x201 with t410 (case insensitive)
+* replace all occurences of x201 with t410 in coreboot/src/mainboard/lenovo/t410
 
 == To do ==
 * adapt X201's devicetree.cb to T410 (ramint, lspci -nnvvxxx )
@@ -42,9 +42,9 @@
 == Can't test ==
 My T410 don't have those features:
 * nVidia gpu.
+* Digitizer.
 * Fingerprint reader.
 * Smartcard reader.
-* Digitizer.
 
 = Lenovo ThinkPad T410 =
 The Lenovo ThinkPad T410 is exactly the same platform of the X201 (Core iX Westmere + Intel QM57). The X201 is the 'air version of the T410'; Lenovo used low power CPUs ( Core iX *LM instead of Core iX *M) and removed the Ricoh SD reader, to make it lighter, thinner, smaller, cooler ... more fancy.
@@ -117,7 +117,7 @@ For this reasons the X201 code already in the coreboot repo needs minor changes 
 
 Other differences can be seen on the USB bus.
 
-== Proprietary BIOS components ==
+= Proprietary BIOS components =
 Flashing coreboot in your bios chip won't set your laptop free, because some of the components are compulsory binary blobs from Intel&Co and there's a tall, long lasting, wall of indifference, on this issue:
 * EC (Embedded Controller):  DO NOT TOUCH.
 * CPU Microcode: DO NOT TOUCH.
@@ -185,36 +185,39 @@ performant enough.
 
 == Esoteric: other possible methods ==
 Using Windows and one of those:
-* Intel Flash Utility. (search for 'Intel System Tools' for your Intel AMT/ME, T410 has version 6.0 for IbexPeak)
-* plash and winplash.
-* crisis and wincrisis (see: https://forums.lenovo.com/t5/ThinkPad-T400-T500-and-newer-T/T410-BIOS-restore/td-p/1739395/highlight/true ).
+* Intel System Tools. (specific for your Intel AMT/ME, T410 has version 6.0 for IbexPeak)
+* phlash and winphlash.
+
+In theory using Intel System Tools (or phlash/winphlash) you can dump the entire flash, reconfigure the rom and reflash the chip. Last Lenovo bios update for T410 packs phlhash (32 and 64 bit).
+
+In the case of brick you can use Crisis or WinCrisis to recover a bad flash that gave you a [https://forums.lenovo.com/t5/ThinkPad-T400-T500-and-newer-T/T410-BIOS-restore/td-p/1739395/highlight/true brick]. Theoretically.
+In practice on T410 I haven't been able to trigger the automatic bios reflash using a USB memory and the Fn+R (or Fn+B or Win+R or Win+B) at boot. disconnect battery, disconnect AC, insert USB memory, keep Fn+R, reconnect AC, push Poweron button, release Fn+R+Poweron, check USB memory LED blinking, wait 15 minutes, reboot).
 
 = Flash Layout =
-The flash chip in X201 is divided roughly in 4 regions:
+The flash chip in T410 is divided roughly in 4 regions:
 
 * Descriptor (12K)
 * ME firmware (5M-12K)
 * Rewriteable flash (3M-96K)
 * Locked bootblock (96K)
 
-Descriptor and bootblock are read-only. ME firmware is not readable.
-Rewriteable region can be rewritten easily with flashrom.
+Descriptor and bootblock are read-only. ME firmware is not readable. Rewriteable region can be rewritten easily with flashrom.
 
 We need to make the file rom.layout to allow flashrom to preserve descriptor and ME firmware while overwriting rewriteable region and bootblock.
 
 For your courtesy there is a T410 whitelisted version of flashrom in https://github.com/mfp19/flashrom . Otherwhise you will have to add
  -pinternal:laptop=force_I_want_a_brick 
-to flashrom command lines. Be scared to add it.
+to flashrom command lines.
 
 == Identify the chip ==
 Flashrom can identify the chip for you, example:
  Found Macronix flash chip "MX25L6405" (8192 kB, SPI) at physical address 0xff800000.
-'''But as in this case, flashrom might misidentify the chip''', this output is from this MX25L6445E.
+'''But as in this case, flashrom might misidentify the chip''', this output is from MX25L6445E.
 
 If flashrom fail, you must visually identify your chip's part number and find an [http://www.macronix.com/QuickPlace/hq/PageLibrary4825740B00298A3B.nsf/h_Index/3F21BAC2E121E17848257639003A3146/$File/MX25L6445E,%203V,%2064Mb,%20v1.8.pdf appropriate datasheet ] then add the chip name to the command line, example:
  -c "MX25L6436E/MX25L6445E/MX25L6465E/MX25L6473E"
 
-My T410 have a MX25L6405D.
+The Intel System Tools flashing utility (fptw.exe) reported that my T410 have a MX25L6405D.
 
 == Identify the regions ==
 Read the flash.
@@ -227,11 +230,11 @@ Full example using the laptop itself (ie: no external programmer) to read the fl
  flashrom is free software, get the source code at http://www.flashrom.org
  ...
 
-It will print the ME regions:
+It will print the ME regions, something like:
  FREG2: WARNING: Management Engine region (0x00003000-0x004fffff) is locked.
 You can use that output to make your rom.layout file.
 
-make.layout example:
+rom.layout example:
  000000000:00000fff fd
  000001000:00002fff gbe
  000003000:004fffff me
@@ -239,6 +242,10 @@ make.layout example:
 
 Once we got the rom.layout file we can use it with the proper flashrom option:
         -l, --layout <file>
+
+Currently flashrom uses the layout feature for writing only. The wiki http://flashrom.org/ME (third workaround) reports that there are some flashrom patches ( http://patchwork.coreboot.org/user/bundle/37/ ) to use the layout file for reading but they are locked behind an ident/confirm request.
+
+If you can access the Intel System Tools, you can use those to read existing descriptor, gbe and bios regions. Probably more.
 
 = Flashing =
 * Read the flash the second time and compare the two files to be sure that there's no corruption in the backup.
