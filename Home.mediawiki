@@ -141,9 +141,10 @@ Then, well, beware Cerbero (three headed dog)...
 ... and if you are still alive, not in prison, and you still can use your credit cards to buy technology without a fake postman to deliver it to you after a private shipping company denied their services to you, and the neighbour is not looking at you badly from the kitchen window because someone told her that you kill elders and rape kids, [https://www.youtube.com/watch?v=TlTKhPkZSJo chill out a bit], because you are a lucky [https://www.youtube.com/watch?v=pV4JKb2IP7M one].
 But make yourself a favor: before continuing with your reversing attempt to set you free, give up your email and train some good [https://www.youtube.com/watch?v=2gvk3WkuMMg pigeons] for message delivery. It's underachieving but way safer for your [https://www.youtube.com/watch?v=Nd6qN167wKo person].
 Because there are an horde of [https://www.youtube.com/watch?v=0sw54Pdh_m8 70s, 90s, and counting, Middle Men] that missed [https://www.youtube.com/watch?v=o-PO6pIo3s4 the whole thing], examples:
- Managers: http://news.bbc.co.uk/2/hi/asia-pacific/4396831.stm
- Reporters: http://surveillance.rsf.org/en/hacking-team/
- Salesforce: http://www.zdnet.com/article/oracle-to-sinner-customers-reverse-engineering-is-a-sin-youd-better-pack-it-in/
+ Management: http://news.bbc.co.uk/2/hi/asia-pacific/4396831.stm
+ System Integrators: https://www.crowdsupply.com/purism/librem-15
+ Journalism: http://surveillance.rsf.org/en/hacking-team/
+ Industry: http://www.zdnet.com/article/oracle-to-sinner-customers-reverse-engineering-is-a-sin-youd-better-pack-it-in/
 Good luck (to me).
 
 = SPI chip & Programming methods =
